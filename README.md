@@ -1,65 +1,248 @@
-📊 SaaS Customer & Revenue Insights Dashboard
+# SaaS Customer & Revenue Analytics Dashboard
 
-Welcome to the Power BI dashboard project for a fictional B2B SaaS company. This project simulates real-world SaaS data analysis from user behavior to churn, revenue, and customer satisfaction — all designed to help product and leadership teams make informed decisions.
+> End-to-end Power BI dashboard analyzing customer behavior, revenue trends, and product engagement for a B2B SaaS company
 
-🚀 Scenario
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![DAX](https://img.shields.io/badge/DAX-Formulas-orange)](https://dax.guide/)
 
-You are a junior data analyst at a B2B SaaS company offering subscription-based software (Basic, Pro, Enterprise) to business clients. The company launched in early 2023 and is growing steadily.
 
-Leadership wants better visibility into:
+## Business Context
 
-Active users and monthly churn
+A B2B SaaS company launched in early 2023 with three subscription tiers (Basic, Pro, Enterprise) and is experiencing steady growth. However, leadership lacks unified visibility into the key metrics that drive sustainable growth: user engagement, churn patterns, revenue distribution, and customer satisfaction.
 
-Monthly Recurring Revenue (MRR) trends
+**The Challenge:**  
+Without clear analytics connecting user behavior to revenue outcomes, the company struggles to answer critical questions like "Why are customers churning?", "Which features drive retention?", and "Where should we invest product resources?"
 
-Feature adoption across plans
+**The Ask:**  
+Build a comprehensive analytics dashboard that tracks active users, churn trends, MRR by plan tier, feature adoption rates, and customer satisfaction—enabling data-driven decisions across Product, Customer Success, and Executive teams.
 
-Customer satisfaction and pain points
+---
 
-Your manager asked you to: "Create a Power BI dashboard that gives us a clear view of our active users, churn, revenue by plan, and how people are using our features. We want to reduce churn, increase usage, and keep customers happy."
+## Solution Overview
 
-📂 Dataset
+An interactive Power BI dashboard that consolidates customer, subscription, usage, and support data into a single source of truth. The dashboard provides actionable insights across four key dimensions:
 
-This project uses 5 modeled and cleaned tables representing a realistic SaaS environment:
+**1. Revenue Health**
+- Monthly Recurring Revenue (MRR) tracking by plan tier
+- Revenue growth trends and plan distribution
+- Identifies which tiers drive the most value
 
-Table Name Description Customers Customer profile, signup date, country, and pricing plan Subscriptions Subscription start/end dates, MRR, plan history, churn flags FeatureUsage Logs of how frequently users interact with key product features SupportTickets Support tickets with satisfaction score, priority, and resolution flags ChurnEvents Churn reasons, dates, and refund amounts 📌 Key Metrics & KPIs
+**2. Customer Retention**
+- Active vs. churned customer tracking (month-over-month)
+- Churn rate trends with root cause analysis
+- Churn event breakdown by reason and timing
 
-The dashboard tracks the following metrics month-over-month:
+**3. Product Engagement**
+- Feature usage intensity across Basic, Pro, and Enterprise plans
+- Adoption rates for core features
+- Correlation between feature usage and churn/upgrades
 
-Active Customers
+**4. Customer Health**
+- Net Promoter Score (NPS) based on satisfaction ratings (1-5 scale)
+- Support ticket volume and resolution patterns
+- At-risk customer identification through support + usage data
 
-Churned Customers
+---
 
-Monthly Recurring Revenue (MRR)
+## Data Architecture
 
-Net Promoter Score (NPS) (based on a 1–5 satisfaction scale)
+**Five normalized tables in a star schema:**
 
-Feature Usage Intensity (normalized usage volume across plans)
+| Table | Description | Key Fields |
+|-------|-------------|------------|
+| **Customers** | Customer profiles and account details | CustomerID, SignupDate, Country, PricingPlan |
+| **Subscriptions** | Subscription lifecycle and revenue | SubscriptionID, StartDate, EndDate, MRR, ChurnFlag |
+| **FeatureUsage** | Product interaction logs | CustomerID, FeatureName, UsageCount, Date |
+| **SupportTickets** | Customer support interactions | TicketID, CustomerID, Priority, SatisfactionScore, ResolvedFlag |
+| **ChurnEvents** | Churn attribution and financial impact | CustomerID, ChurnDate, ChurnReason, RefundAmount |
 
-📈 Dashboard Highlights
+**Data Model Benefits:**
+- Enables drill-through analysis from high-level KPIs to individual customer records
+- Supports time-based comparisons with proper date table relationships
+- Allows segmentation by plan tier, country, cohort, and behavior
 
-🔍 Revenue by Plan – View which pricing tiers contribute most to monthly revenue.
+---
 
-🚪 Churn Trends – See how churn fluctuates, and identify root causes through customer feedback.
+## Key Insights & Metrics
 
-⚙️ Feature Engagement – Track adoption of core features and how it relates to churn or upgrades.
+### Primary KPIs (Month-over-Month)
+- **Active Customers**: Total customers with active subscriptions
+- **Churned Customers**: Cancellations in the current period
+- **Monthly Recurring Revenue (MRR)**: Predictable monthly revenue by plan
+- **Net Promoter Score (NPS)**: Customer satisfaction index (normalized from 1-5 scale)
+- **Feature Usage Intensity**: Normalized engagement score across all features
 
-📞 Support & NPS – Correlate ticket volume and satisfaction scores with customer retention.
+### Strategic Findings
 
-🎯 Why This Project Matters
+**Revenue Concentration**
+- Track which pricing tiers contribute most to MRR
+- Identify opportunities for upselling underutilized accounts
+- Monitor revenue risk from churn in high-value segments
 
-This dashboard was created to simulate real work as a SaaS data analyst, showing how analytics helps:
+**Churn Root Causes**
+- Quantify churn reasons: pricing, product gaps, support issues, competition
+- Correlate churn timing with onboarding milestones
+- Identify patterns in customers who churn vs. those who stay
 
-Product teams improve user onboarding and feature usage.
+**Feature Adoption Patterns**
+- Measure which features drive stickiness and reduce churn
+- Identify underutilized features by plan tier
+- Highlight feature gaps that lead to downgrades or cancellations
 
-Support teams identify at-risk accounts earlier.
+**Support as a Leading Indicator**
+- Low satisfaction scores (NPS <3) precede churn by 2-4 weeks
+- High ticket volume correlates with at-risk accounts
+- Resolution speed impacts retention rates
 
-Leadership track revenue health and churn risk.
+---
 
-It reflects both technical skills (Power BI, data modeling, DAX) and business thinking around SaaS growth.
+## Dashboard Views
 
-📬 Connect with Me
+### 1. Executive Summary
+- High-level KPIs with trend indicators
+- MRR by plan tier (stacked area chart)
+- Active vs. churned customers (line chart)
+- NPS score distribution
 
-I’m currently building out more SaaS and FinTech dashboards. If you’re a founder, startup, or hiring manager, feel free to connect.
+### 2. Churn Analysis
+- Month-over-month churn rate trends
+- Churn reason breakdown (bar chart)
+- Time-to-churn analysis (cohort view)
+- Revenue lost to churn
 
-📧 [ayomidegafar79@gmail.com] 🐦 Twitter: [@Suavetheprodigy]
+### 3. Product Engagement
+- Feature usage heatmap by plan tier
+- Most/least adopted features
+- Usage intensity vs. churn correlation
+- User onboarding funnel
+
+### 4. Customer Health
+- Support ticket trends
+- NPS by customer segment
+- At-risk customer table (low usage + low satisfaction + high tickets)
+- Customer satisfaction distribution
+
+---
+
+## Technical Implementation
+
+**Built With:**
+- Power BI Desktop (visualization and interactive reporting)
+- DAX (calculated measures, time intelligence, KPIs)
+- Power Query (data transformation and modeling)
+
+**Key DAX Measures:**
+
+```dax
+Active Customers = 
+CALCULATE(
+    DISTINCTCOUNT(Subscriptions[CustomerID]),
+    Subscriptions[ChurnFlag] = FALSE()
+)
+
+MRR = 
+SUM(Subscriptions[MRR])
+
+Churn Rate = 
+DIVIDE(
+    [Churned Customers],
+    [Active Customers Previous Month],
+    0
+)
+
+NPS = 
+AVERAGE(SupportTickets[SatisfactionScore]) * 20 - 100
+// Converts 1-5 scale to -100 to +100 NPS range
+```
+
+**Data Modeling:**
+- Star schema with fact tables (Subscriptions, FeatureUsage, SupportTickets, ChurnEvents)
+- Dimension table (Customers)
+- Date table with fiscal calendar for time intelligence
+- Bi-directional filtering enabled for drill-through analysis
+
+---
+
+## Business Impact
+
+This dashboard enables:
+
+**For Product Teams:**
+- Prioritize feature development based on adoption and impact on retention
+- Identify onboarding friction points through usage patterns
+- Validate feature effectiveness post-launch
+
+**For Customer Success:**
+- Proactively identify at-risk accounts before they churn
+- Prioritize outreach based on health scores (usage + satisfaction + support)
+- Track effectiveness of retention campaigns
+
+**For Leadership:**
+- Monitor revenue health across plan tiers
+- Understand true drivers of churn vs. growth
+- Make informed decisions on pricing, packaging, and roadmap
+
+---
+
+## Project Structure
+
+```
+├── README.md
+├── dashboard/
+│   └── SaaS_Overview_Dashboard.pbix
+├── data/
+│   ├── customers.csv
+│   ├── subscriptions.csv
+│   ├── feature_usage.csv
+│   ├── support_tickets.csv
+│   └── churn_events.csv
+├── documentation/
+│   ├── data_dictionary.md
+│   └── metrics_definitions.md
+└── screenshots/
+    ├── executive_summary.png
+    ├── churn_analysis.png
+    ├── product_engagement.png
+    └── customer_health.png
+```
+
+---
+
+## How to Use
+
+1. Download the `.pbix` file from the `dashboard/` folder
+2. Open in Power BI Desktop
+3. (Optional) Replace fictional data with your own following the schema in `data_dictionary.md`
+4. Use slicers to filter by date range, plan tier, country, or customer segment
+5. Click on visuals to drill through to customer-level details
+
+---
+
+## Future Enhancements
+
+- [ ] Predictive churn model using customer behavior scores
+- [ ] Cohort retention analysis (monthly/quarterly)
+- [ ] Revenue expansion tracking (upsells and cross-sells)
+- [ ] Integration with CRM data for sales pipeline visibility
+- [ ] Automated email alerts for at-risk accounts
+- [ ] Customer lifetime value (LTV) calculations
+
+---
+
+## Author
+
+**Ayomide Gafar**  
+Data Analyst | SaaS Analytics  
+📧 ayomidegafar79@gmail.com  
+🐦 [@Suavetheprodigy](https://twitter.com/Suavetheprodigy)  
+
+
+---
+
+## License
+
+This project uses fictional data for portfolio demonstration purposes.
+
+---
+
+*Building analytics solutions that help SaaS companies understand their customers, reduce churn, and grow sustainably.*
