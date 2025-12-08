@@ -184,28 +184,6 @@ This dashboard enables:
 
 ---
 
-## Project Structure
-
-```
-├── README.md
-├── dashboard/
-│   └── SaaS_Overview_Dashboard.pbix
-├── data/
-│   ├── customers.csv
-│   ├── subscriptions.csv
-│   ├── feature_usage.csv
-│   ├── support_tickets.csv
-│   └── churn_events.csv
-├── documentation/
-│   ├── data_dictionary.md
-│   └── metrics_definitions.md
-└── screenshots/
-    ├── executive_summary.png
-    ├── churn_analysis.png
-    ├── product_engagement.png
-    └── customer_health.png
-```
-
 ---
 
 ## How to Use
